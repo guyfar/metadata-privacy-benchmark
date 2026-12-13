@@ -23,7 +23,7 @@ Most "best metadata remover" reviews never test a real file. In December 2026 la
 
 ## CC0 1.0 Forensic Test Corpus (`corpus/`)
 
-All 7 fixtures are 100% synthetic, privacy-safe files released under **CC0 1.0 Public Domain** (no real personal coordinates or private documents):
+All 8 fixtures are 100% synthetic, privacy-safe files released under **CC0 1.0 Public Domain** (no real personal coordinates or private documents):
 
 | File | Size | Injected Forensic Payloads | SHA-256 |
 |---|---:|---|---|
@@ -34,6 +34,7 @@ All 7 fixtures are 100% synthetic, privacy-safe files released under **CC0 1.0 P
 | `resume-hyperlinks-xmp.pdf` | 2,320 B | `/Info` Author/Creator + Catalog `/Metadata` XMP stream + clickable `/URI` hyperlink | `68b820e3eb8ca926e7952d4cff44ff42ba7fa91382514badc1f8d35aa4a94672` |
 | `financial-formulas.xlsx` | 3,106 B | `docProps/core.xml` + `app.xml` + `custom.xml` + live `=SUM(B2:B4)` formula | `dceadc2123e9a7bc650c7d34bb2e5b23c120bd82cba14707fa0f1072eb52cc87` |
 | `client-proposal.docx` | 2,695 B | `docProps/core.xml` + `app.xml` + `custom.xml` author/company fields | `0c36688e9cc75aaa47bfff66657d2901f515781328c803ce01e740f0f7b25e13` |
+| `presentation-deck.pptx` | 3,263 B | `docProps/core.xml` + `app.xml` (Company/Manager/TotalTime) + `custom.xml` | `b6fb1348b856700d65a15755b122fc9084b62bbdb09048ff344cee5f20c36128` |
 
 Verify fixture integrity locally:
 
@@ -42,6 +43,8 @@ cd corpus && shasum -a 256 -c SHA256SUMS.txt
 ```
 
 ---
+
+> **Corpus Versioning Note (Reconciliation With Full-Resolution Blog Logs)**: The files in `corpus/` are compact, deterministic CC0 1.0 synthetic fixtures (1–71 KB) published for fast, reproducible CI and browser verification across all 8 formats. Larger byte counts cited in our December 2026 editorial blog post (e.g., 302 KB JPEG, 669 KB WebP, 113 KB HEIC) correspond to higher-resolution test frames run in the same `ExifTool 13.66` / `c2patool 0.29.0` pipeline. Every fixture in `corpus/` produces the exact same 0 privacy/provenance metadata tag outcome (while preserving essential display ICC color profiles).
 
 ## Reproducible Audit Commands
 
