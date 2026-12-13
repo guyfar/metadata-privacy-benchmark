@@ -7,6 +7,7 @@ Maintained by the engineering team behind **[MetadataCleaner.org](https://metada
 - Interactive CC0 Test Suite & 1-Click Browser Inspector: **https://metadatacleaner.org/metadata-test-files**
 - Full Verbatim 8-Format CLI Audit Logs: **https://metadatacleaner.org/blog/exiftool-c2patool-verification-benchmark**
 - 7-Tool Network-Capture Lab Test (2026–2027): **https://metadatacleaner.org/blog/best-metadata-removers-2026**
+- Paid REST API & Native Streamable HTTP MCP Server: **https://metadatacleaner.org/developers** ([OpenAPI 3.1](https://metadatacleaner.org/openapi.json) · [MCP Manifest](https://metadatacleaner.org/.well-known/mcp.json))
 
 ---
 
@@ -76,7 +77,7 @@ grep -aEo '(Author|Creator|x:xmpmeta|dc:creator)' cleaned-resume.pdf
 
 | Tool | Zero-Upload (Network Audited) | JPEG & WebP C2PA 2.x | iPhone HEIC (Display P3) | PDF Raw Bytes & `/URI` Links | Office (DOCX/XLSX/PPTX) | Notes & Honest Trade-Offs |
 |---|---|---|---|---|---|---|
-| **[MetadataCleaner.org](https://metadatacleaner.org/)** | **Yes — 0 bytes uploaded** (100% browser-local) | Lossless: JPEG `42.4 KB → 9.2 KB`, WebP `67.6 KB → 3.3 KB` (`c2patool`: No claim found) | **In-place lossless HEIC** (`10.5 KB → 10.5 KB`, Display P3 kept) | `2,320 B → 1,201 B` (**0 raw-byte leaks**, `/URI` intact) | Full `docProps` scrub; Excel `=SUM()` intact | Free up to 25 MB (5/day no login, 15/day free account). Video scrubbing on waitlist; Office comments/Track Changes require Office Inspect Document. |
+| **[MetadataCleaner.org](https://metadatacleaner.org/)** | **Yes — 0 bytes uploaded** (100% browser-local Web UI) | Lossless: JPEG `42.4 KB → 9.2 KB`, WebP `67.6 KB → 3.3 KB` (`c2patool`: No claim found) | **In-place lossless HEIC** (`10.5 KB → 10.5 KB`, Display P3 kept) | `2,320 B → 1,201 B` (**0 raw-byte leaks**, `/URI` intact) | Full `docProps` scrub; Excel `=SUM()` intact | **Unlimited free single files up to 25 MB (no login)**. Paid Credit Packs ($4.90+) & Pro ($9/mo) unlock 25-file ZIP batches, 100–500 MB local files, and a stateless edge **REST API & native MCP Server**. |
 | **[ExifTool 13.66](https://exiftool.org/)** (CLI) | **Yes — local CLI** | Lossless & clean (`No claim found`) | Lossless | Incremental update can grow size (`2,320 B → 2,607 B`) & leave raw-byte strings unless linearized | Read-only / not for rewriting DOCX/XLSX | Gold-standard desktop CLI; requires terminal installation. |
 | **[mat2](https://0xacab.org/jvoisin/mat2)** (CLI) | **Yes — local CLI** | Strips common metadata | Depends on local codec libs | Rewrites PDFs cleanly | Supported via Python libs | Strong Linux/desktop privacy CLI; requires local install. |
 | **Typical Cloud Web Scrubbers** | **No** (files uploaded via HTTP POST to remote servers) | Often miss WebP `C2PA` 2.x or re-encode | Frequently unsupported or converted to JPEG | Uploads confidential CVs/contracts | Limited or server-processed | Requires trusting third-party server retention policies. |
