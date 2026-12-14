@@ -2,12 +2,13 @@
 
 Open **CC0 1.0 forensic test corpus**, reproducible **`ExifTool` + `c2patool` + `sips`** audit scripts, and independent laboratory results for evaluating browser-local and CLI metadata removal tools across modern 2026 file formats.
 
-Maintained by the engineering team behind **[MetadataCleaner.org](https://metadatacleaner.org/)** (100% browser-local metadata & C2PA remover).
+Maintained by the engineering team behind **[MetadataCleaner.org](https://metadatacleaner.org/)** (100% browser-local metadata, C2PA 2.x & lossless iPhone HEIC remover, live in 2026 with unlimited free single files <= 25 MB + 25-file ZIP batch + paid REST API & native Streamable HTTP MCP Server).
 
 - Interactive CC0 Test Suite & 1-Click Browser Inspector: **https://metadatacleaner.org/metadata-test-files**
 - Full Verbatim 8-Format CLI Audit Logs: **https://metadatacleaner.org/blog/exiftool-c2patool-verification-benchmark**
 - 7-Tool Network-Capture Lab Test (2026–2027): **https://metadatacleaner.org/blog/best-metadata-removers-2026**
-- Paid REST API & Native Streamable HTTP MCP Server: **https://metadatacleaner.org/developers** ([OpenAPI 3.1](https://metadatacleaner.org/openapi.json) · [MCP Manifest](https://metadatacleaner.org/.well-known/mcp.json))
+- Zero-Conversion iPhone HEIC Scrubber: **https://metadatacleaner.org/heic-metadata-remover**
+- Live Paid REST API & Native Streamable HTTP MCP Server: **https://metadatacleaner.org/developers** ([OpenAPI 3.1](https://metadatacleaner.org/openapi.json) · [MCP Manifest](https://metadatacleaner.org/.well-known/mcp.json))
 
 ---
 
@@ -81,6 +82,45 @@ grep -aEo '(Author|Creator|x:xmpmeta|dc:creator)' cleaned-resume.pdf
 | **[ExifTool 13.66](https://exiftool.org/)** (CLI) | **Yes — local CLI** | Lossless & clean (`No claim found`) | Lossless | Incremental update can grow size (`2,320 B → 2,607 B`) & leave raw-byte strings unless linearized | Read-only / not for rewriting DOCX/XLSX | Gold-standard desktop CLI; requires terminal installation. |
 | **[mat2](https://0xacab.org/jvoisin/mat2)** (CLI) | **Yes — local CLI** | Strips common metadata | Depends on local codec libs | Rewrites PDFs cleanly | Supported via Python libs | Strong Linux/desktop privacy CLI; requires local install. |
 | **Typical Cloud Web Scrubbers** | **No** (files uploaded via HTTP POST to remote servers) | Often miss WebP `C2PA` 2.x or re-encode | Frequently unsupported or converted to JPEG | Uploads confidential CVs/contracts | Limited or server-processed | Requires trusting third-party server retention policies. |
+
+---
+
+## 2026 Tool & Workflow Matrix (Browser-Local, Lossless HEIC, Batch ZIP & API / MCP)
+
+| Workflow / Buyer Need (2026) | MetadataCleaner.org Live Spec | ExifTool / mat2 (Local CLI) | Typical Free Browser / Cloud Tools |
+|---|---|---|---|
+| **Single-File Free Limit (All 8 Formats)** | **Unlimited free forever (<= 25 MB, no daily cap, no login)** across JPG, PNG, WebP, **iPhone HEIC**, PDF, DOCX, XLSX, PPTX | Unlimited (desktop CLI install) | Often 3–10/day caps, login walls, or excludes HEIC/PDF |
+| **iPhone `.heic` / `.heif` Without JPEG Conversion** | **Yes — zero-shift ISOBMFF scrubbing** in Safari & desktop (`/heic-metadata-remover`); preserves native HEVC & Display P3 ICC | Yes (`exiftool` / macOS `sips` CLI) | Converts `.heic` to lossy `.jpg` or strips Display P3 profile |
+| **25-File Local Batch ZIP Export** | **Yes — 25 files / ZIP + `.zip` archive intake + `verification-report.json`** in browser RAM (**$4.90** one-time Pack or **$9/mo** Pro) | Manual shell loops / scripting | Server-queued uploads or blocked behind subscriptions |
+| **AI & C2PA Provenance (JPEG/PNG/WebP/HEIC)** | Strips JPEG `APP11` JUMBF, PNG `caBX` + prompt chunks, WebP `C2PA` 2.x + `JUMB`, IPTC `DigitalSourceType` (`c2patool`: No claim found) | `exiftool -all=` strips segments; C2PA 2.x WebP needs modern builds | Frequently leaves WebP `C2PA` or PNG prompt chunks behind |
+| **Hosted REST API & Native Remote MCP Server (2026)** | **LIVE** — `/api/v1/*` REST API + Streamable HTTP `/api/mcp` (**$4.90+** Pack at 1 credit/clean or **$9/mo** Pro) | Local subprocess only (no remote MCP endpoint) | Typically absent or `$49+/mo` server tiers |
+
+---
+
+## 2026 Hosted Metadata Remover REST API & Native Streamable HTTP MCP Server
+
+For automated CI/CD media pipelines and AI agents (**Claude Desktop, Cursor, Claude Code, Antigravity**), MetadataCleaner operates a **live hosted REST API & Streamable HTTP MCP Server** on Cloudflare Workers edge RAM with **zero disk, R2, or payload logging retention**:
+
+| Component | Endpoint / Spec (Live) | Auth & Cost |
+|---|---|---|
+| **Developer Docs & Quickstart** | [`https://metadatacleaner.org/developers`](https://metadatacleaner.org/developers) | Interactive docs, SDK snippets, SHA-256 verification examples |
+| **Native Remote MCP Server** | `https://metadatacleaner.org/api/mcp` ([`/.well-known/mcp.json`](https://metadatacleaner.org/.well-known/mcp.json)) | Streamable HTTP · `Authorization: Bearer sk_...` · Tools: `inspect_metadata` (0 credits), `clean_metadata` (1 credit), `clean_batch_zip` (1 credit/file), `get_account_usage` (0 credits) |
+| **REST API Endpoints** | `POST /api/v1/inspect`, `POST /api/v1/clean`, `POST /api/v1/clean-batch`, `GET /api/v1/usage` ([`openapi.json`](https://metadatacleaner.org/openapi.json)) | Bearer `sk_...` · **$4.90** one-time Pack (50 credits, 365-day validity, zero auto-renewal) or **$9/mo** Pro |
+
+Connect directly in `mcp.json` (Cursor / Claude Code / compatible Streamable HTTP clients):
+
+```json
+{
+  "mcpServers": {
+    "metadatacleaner": {
+      "url": "https://metadatacleaner.org/api/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_METADATACLEANER_API_KEY"
+      }
+    }
+  }
+}
+```
 
 ---
 
